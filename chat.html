@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FutureMe AI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0a0a0f;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      display: flex;
+    }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      gap: 24px;
+
+      /* Glassmorphism */
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+
+      /* Subtle inner glow on the right edge */
+      box-shadow: inset -1px 0 0 rgba(0, 212, 255, 0.06),
+                  4px 0 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ── Logo ── */
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 12px;
+      transition: background 0.2s ease;
+    }
+
+    .sidebar-logo:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .logo-icon-wrap {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      filter: blur(8px);
+      opacity: 0.55;
+    }
+
+    .logo-icon-box {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon-box svg {
+      width: 18px;
+      height: 18px;
+      color: #fff;
+    }
+
+    .logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .logo-text .me {
+      background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── New Chat Button ── */
+    #new-chat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.01em;
+
+      /* Gradient fill */
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Glow halo behind button */
+    #new-chat-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #00d4ff, #a855f7, #7c3aed);
+      filter: blur(14px);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.25s ease;
+    }
+
+    #new-chat-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0, 212, 255, 0.3);
+    }
+
+    #new-chat-btn:hover::before {
+      opacity: 0.75;
+    }
+
+    #new-chat-btn:active {
+      transform: translateY(0);
+    }
+
+    #new-chat-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── Main Chat Container ── */
+    #chat-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Ambient background orbs */
+    #chat-main::before,
+    #chat-main::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #chat-main::before {
+      width: 480px;
+      height: 480px;
+      top: -120px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    #chat-main::after {
+      width: 360px;
+      height: 360px;
+      bottom: 80px;
+      left: 60px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+
+    /* ── Messages Region (empty, scrollable) ── */
+    #messages-region {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Custom scrollbar */
+    #messages-region::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    #messages-region::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #messages-region::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.4);
+      border-radius: 4px;
+    }
+
+    #messages-region::-webkit-scrollbar-thumb:hover {
+      background: rgba(124, 58, 237, 0.7);
+    }
+
+    /* ── Input Bar Slot ── */
+    #input-bar-slot {
+      flex-shrink: 0;
+      padding: 16px 24px 24px;
+      position: relative;
+      z-index: 1;
+
+      /* Glassmorphism bar */
+      background: rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ── Message Bubbles ── */
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto 20px;
+      animation: msgFadeUp 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes msgFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stagger the second bubble */
+    .msg-row:nth-child(2) { animation-delay: 0.18s; }
+
+    /* User row — right-aligned */
+    .msg-row.user {
+      flex-direction: row-reverse;
+    }
+
+    /* Avatar */
+    .msg-avatar {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .msg-avatar.ai-avatar {
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.3);
+    }
+
+    .msg-avatar.ai-avatar svg {
+      width: 16px;
+      height: 16px;
+      color: #fff;
+    }
+
+    .msg-avatar.user-avatar {
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: #fff;
+    }
+
+    /* Bubble */
+    .msg-bubble {
+      max-width: min(72%, 560px);
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    /* User bubble */
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(135deg, #00bcd4 0%, #7c3aed 100%);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 24px rgba(0, 212, 255, 0.2);
+    }
+
+    /* AI bubble — glassmorphism */
+    .msg-row.ai .msg-bubble {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e5e7eb;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3),
+                  inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    /* Highlight spans inside AI bubble */
+    .msg-bubble .hi-blue  { color: #00d4ff; font-weight: 600; }
+    .msg-bubble .hi-purple { color: #a855f7; font-weight: 600; }
+
+    /* Sender label */
+    .msg-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      opacity: 0.5;
+    }
+
+    .msg-row.user .msg-label { text-align: right; color: #a5f3fc; }
+    .msg-row.ai  .msg-label { color: #a855f7; }
+
+    /* Bubble content wrapper */
+    .msg-content { display: flex; flex-direction: column; }
+    .msg-row.user .msg-content { align-items: flex-end; }
+
+    /* Timestamp */
+    .msg-time {
+      font-size: 0.65rem;
+      color: rgba(156, 163, 175, 0.45);
+      margin-top: 5px;
+    }
+
+    /* ── Input Form ── */
+    #input-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Wrapper gives the glow border effect */
+    .input-wrap {
+      flex: 1;
+      position: relative;
+      border-radius: 20px;
+
+      /* Animated gradient border via background + inner mask */
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.35), rgba(124, 58, 237, 0.35));
+      padding: 1.5px;
+      transition: background 0.3s ease;
+    }
+
+    .input-wrap:focus-within {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.75), rgba(168, 85, 247, 0.75));
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.18), 0 0 14px rgba(124, 58, 237, 0.15);
+    }
+
+    #message-input {
+      width: 100%;
+      min-height: 52px;
+      max-height: 160px;
+      resize: none;
+      overflow-y: auto;
+      padding: 14px 18px;
+      border-radius: 19px;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #e5e7eb;
+      background: rgba(10, 10, 20, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      caret-color: #00d4ff;
+    }
+
+    #message-input::placeholder {
+      color: rgba(156, 163, 175, 0.5);
+    }
+
+    #message-input::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #message-input::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.4);
+      border-radius: 4px;
+    }
+
+    /* Send button */
+    #send-btn {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #send-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #00d4ff, #a855f7, #7c3aed);
+      filter: blur(12px);
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.2s ease;
+    }
+
+    #send-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.35);
+    }
+
+    #send-btn:hover::before {
+      opacity: 0.8;
+    }
+
+    #send-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    #send-btn svg {
+      width: 20px;
+      height: 20px;
+      color: #fff;
+      transform: translateX(1px); /* optical centre for send arrow */
+    }
+
+    /* Input hint text */
+    .input-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(156, 163, 175, 0.4);
+      margin-top: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Sidebar Navigation Items ── */
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #9ca3af;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .sidebar-nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .sidebar-nav-item.active {
+      background: rgba(0, 212, 255, 0.08);
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, 0.15);
+    }
+    
+    .sidebar-nav-item .nav-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── Sleek Mobile Header ── */
+    #mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ── Responsive: hide sidebar on small screens ── */
+    @media (max-width: 640px) {
+      #sidebar {
+        display: none;
+      }
+
+      #mobile-header {
+        display: flex;
+      }
+
+      #chat-main {
+        width: 100%;
+      }
+
+      #input-form {
+        gap: 8px;
+      }
+
+      #send-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .pulse {
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ░░ LEFT SIDEBAR ░░ -->
+  <aside id="sidebar">
+
+    <!-- Logo -->
+    <a href="index.html" class="sidebar-logo" id="sidebar-logo-link">
+      <div class="logo-icon-wrap">
+        <div class="logo-icon-glow"></div>
+        <div class="logo-icon-box">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+      </div>
+      <span class="logo-text">Future<span class="me">Me</span> AI</span>
+    </a>
+
+    <!-- New Chat Button -->
+    <button id="new-chat-btn">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+      </svg>
+      New Chat
+    </button>
+
+    <!-- Sidebar Navigation Menu -->
+    <nav class="sidebar-nav" style="display: flex; flex-direction: column; gap: 6px; margin-top: 24px;">
+      <p class="sidebar-nav-title" style="color: rgba(156, 163, 175, 0.45); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 14px; margin-bottom: 8px;">Navigation</p>
+      
+      <a href="index.html" class="sidebar-nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      
+      <a href="timeline.html" class="sidebar-nav-item">
+        <span class="nav-icon">⏳</span>
+        <span>Timeline</span>
+      </a>
+      
+      <a href="chat.html" class="sidebar-nav-item active">
+        <span class="nav-icon">💬</span>
+        <span>Chat</span>
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- ░░ MAIN CHAT CONTAINER ░░ -->
+  <main id="chat-main">
+
+    <!-- Sleek Mobile Header -->
+    <header id="mobile-header">
+      <a href="index.html" class="sidebar-logo" style="padding: 0; background: transparent; gap: 8px;">
+        <div class="logo-icon-wrap" style="width: 28px; height: 28px;">
+          <div class="logo-icon-glow" style="border-radius: 8px;"></div>
+          <div class="logo-icon-box" style="width: 28px; height: 28px; border-radius: 8px;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" style="width: 14px; height: 14px;">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+        </div>
+        <span class="logo-text" style="font-size: 0.9rem;">Future<span class="me">Me</span> AI</span>
+      </a>
+      
+      <div style="display: flex; gap: 16px;">
+        <a href="timeline.html" style="color: #9ca3af; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s;">Timeline</a>
+        <a href="chat.html" style="color: #00d4ff; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s;">Chat</a>
+      </div>
+    </header>
+
+    <!-- Messages region -->
+    <section id="messages-region" aria-label="Chat messages" aria-live="polite">
+
+      <!-- User message -->
+      <div class="msg-row user">
+        <div class="msg-avatar user-avatar">You</div>
+        <div class="msg-content">
+          <p class="msg-label">You</p>
+          <div class="msg-bubble">
+            What can you help me with today? I want to level up my productivity and hit my goals faster.
+          </div>
+          <span class="msg-time">7:48 PM</span>
+        </div>
+      </div>
+
+      <!-- AI response -->
+      <div class="msg-row ai">
+        <div class="msg-avatar ai-avatar">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div class="msg-content">
+          <p class="msg-label">FutureMe AI</p>
+          <div class="msg-bubble">
+            Great question! Here’s how I’ll supercharge your day:
+            <br /><br />
+            • <span class="hi-blue">Focus Blocks</span> — I’ll analyse your peak hours and auto-schedule deep work sessions.<br />
+            • <span class="hi-purple">Goal Tracking</span> — Break big goals into daily micro-wins, tracked in real time.<br />
+            • <span class="hi-blue">Smart Automation</span> — Offload low-value tasks so you can operate at full capacity.
+            <br /><br />
+            Where would you like to start?
+          </div>
+          <span class="msg-time">7:48 PM</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Input bar -->
+    <div id="input-bar-slot" aria-label="Message input area">
+      <form id="input-form" autocomplete="off">
+
+        <!-- Rounded input with glowing border -->
+        <div class="input-wrap">
+          <textarea
+            id="message-input"
+            rows="1"
+            placeholder="Ask FutureMe AI anything…"
+            aria-label="Type your message"
+          ></textarea>
+        </div>
+
+        <!-- Send button -->
+        <button id="send-btn" type="submit" aria-label="Send message">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+        </button>
+
+      </form>
+      <p class="input-hint">FutureMe AI can make mistakes. Use your judgement.</p>
+    </div>
+
+  </main>
+
+  <script>
+    const inputForm = document.getElementById('input-form');
+    const messageInput = document.getElementById('message-input');
+    const messagesRegion = document.getElementById('messages-region');
+
+    // Auto-scroll messages region to bottom on load
+    messagesRegion.scrollTop = messagesRegion.scrollHeight;
+
+    // Format current time as "7:48 PM"
+    function formatTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Submit message on enter press without shift
+    messageInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        inputForm.requestSubmit();
+      }
+    });
+
+    inputForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const messageText = messageInput.value.trim();
+      if (!messageText) return;
+
+      // Clear input
+      messageInput.value = '';
+
+      // 1. Append User Message Bubble
+      const userMsgRow = document.createElement('div');
+      userMsgRow.className = 'msg-row user';
+      userMsgRow.innerHTML = `
+        <div class="msg-avatar user-avatar">You</div>
+        <div class="msg-content">
+          <p class="msg-label">You</p>
+          <div class="msg-bubble">
+            ${escapeHtml(messageText)}
+          </div>
+          <span class="msg-time">${formatTime()}</span>
+        </div>
+      `;
+      messagesRegion.appendChild(userMsgRow);
+      messagesRegion.scrollTop = messagesRegion.scrollHeight;
+
+      // 2. Append Thinking Indicator
+      const loaderRow = document.createElement('div');
+      loaderRow.className = 'msg-row ai';
+      loaderRow.id = 'typing-loader';
+      loaderRow.innerHTML = `
+        <div class="msg-avatar ai-avatar">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div class="msg-content">
+          <p class="msg-label">FutureMe AI</p>
+          <div class="msg-bubble pulse" style="opacity: 0.6;">
+            FutureMe is thinking...
+          </div>
+        </div>
+      `;
+      messagesRegion.appendChild(loaderRow);
+      messagesRegion.scrollTop = messagesRegion.scrollHeight;
+
+      // 3. Make Backend Call
+      try {
+        const response = await fetch('http://127.0.0.1:8000/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ message: messageText }),
+        });
+
+        // Remove typing indicator
+        loaderRow.remove();
+
+        if (!response.ok) {
+          if (response.status === 429) {
+            try {
+              const errData = await response.json();
+              throw new Error(errData.detail || 'FutureMe AI is currently busy. Please wait 1 minute and try again.');
+            } catch (e) {
+              throw new Error(e.message || 'FutureMe AI is currently busy. Please wait 1 minute and try again.');
+            }
+          }
+          throw new Error('Server returned an error status.');
+        }
+
+        const data = await response.json();
+        
+        // Append AI Response
+        const aiMsgRow = document.createElement('div');
+        aiMsgRow.className = 'msg-row ai';
+        aiMsgRow.innerHTML = `
+          <div class="msg-avatar ai-avatar">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <div class="msg-content">
+            <p class="msg-label">FutureMe AI</p>
+            <div class="msg-bubble">
+              ${formatAiResponse(data.reply)}
+            </div>
+            <span class="msg-time">${formatTime()}</span>
+          </div>
+        `;
+        messagesRegion.appendChild(aiMsgRow);
+      } catch (error) {
+        // Remove typing indicator
+        loaderRow.remove();
+
+        let errorMsg = 'Could not establish connection with your future self. Please verify that the backend is active at port 8000 and the GEMINI_API_KEY environment variable is configured correctly.';
+        let isBusyError = false;
+
+        if (error.message && error.message !== 'Server returned an error status.') {
+          errorMsg = error.message;
+          if (errorMsg.includes('busy') || errorMsg.includes('Busy') || errorMsg.includes('limit') || errorMsg.includes('exhausted')) {
+            isBusyError = true;
+          }
+        }
+
+        // Append Error Bubble
+        const errorRow = document.createElement('div');
+        errorRow.className = 'msg-row ai';
+        errorRow.innerHTML = `
+          <div class="msg-avatar ai-avatar" style="background: ${isBusyError ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #f43f5e, #7c3aed)'}; display: flex; align-items: center; justify-content: center; font-size: 14px;">
+            ${isBusyError ? '⏳' : '⚠️'}
+          </div>
+          <div class="msg-content">
+            <p class="msg-label" style="color: ${isBusyError ? '#a855f7' : '#f43f5e'};">${isBusyError ? 'Busy' : 'System Error'}</p>
+            <div class="msg-bubble" style="${isBusyError ? 'border-color: rgba(168, 85, 247, 0.3);' : 'border-color: rgba(244, 63, 94, 0.3);'}">
+              ${escapeHtml(errorMsg)}
+            </div>
+            <span class="msg-time">${formatTime()}</span>
+          </div>
+        `;
+        messagesRegion.appendChild(errorRow);
+      }
+
+      messagesRegion.scrollTop = messagesRegion.scrollHeight;
+    });
+
+    // Helper to escape HTML characters
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+
+    // Helper to format response line breaks/paragraphs/markdown cleanly
+    function formatAiResponse(text) {
+      let html = escapeHtml(text);
+      
+      // Parse markdown bold: **text**
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      
+      // Parse markdown lists: lines starting with * or -
+      html = html.replace(/^\s*[\*\-]\s+(.*?)$/gm, '• $1');
+      
+      // Replace line breaks
+      html = html.replace(/\n/g, '<br />');
+      return html;
+    }
+  </script>
+
+</body>
+</html>

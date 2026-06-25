@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FutureMe AI — Evolve Beyond Limits</title>
+  <meta name="description"
+    content="FutureMe AI helps you unlock your full potential with next-generation artificial intelligence — personalized, adaptive, and always evolving." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;900&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              blue: '#00d4ff',
+              purple: '#a855f7',
+              glow: '#7c3aed',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4,0,0.6,1) infinite',
+            'gradient-shift': 'gradientShift 8s ease infinite',
+            'orbit': 'orbit 12s linear infinite',
+            'orbit-reverse': 'orbit 18s linear infinite reverse',
+            'fade-up': 'fadeUp 0.9s ease forwards',
+            'fade-up-delay': 'fadeUp 0.9s ease 0.25s forwards',
+            'fade-up-delay2': 'fadeUp 0.9s ease 0.5s forwards',
+          },
+          keyframes: {
+            float: {
+              '0%,100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-18px)' },
+            },
+            gradientShift: {
+              '0%,100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            },
+            orbit: {
+              '0%': { transform: 'rotate(0deg) translateX(120px) rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg) translateX(120px) rotate(-360deg)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(32px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #020409;
+    }
+
+    /* Neon text gradient */
+    .text-neon-gradient {
+      background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animated gradient headline */
+    .text-animated-gradient {
+      background: linear-gradient(270deg, #00d4ff, #a855f7, #7c3aed, #00d4ff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    /* Glass card */
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glow button */
+    .btn-glow {
+      position: relative;
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      transition: all 0.3s ease;
+    }
+
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #00d4ff, #a855f7, #7c3aed);
+      filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-glow:hover::before {
+      opacity: 0.8;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.35);
+    }
+
+    /* Ghost button */
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #a855f7;
+      transition: all 0.3s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: #a855f7;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Orb glows */
+    .orb-blue {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.25) 0%, transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .orb-purple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    /* Mesh grid overlay */
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Particle dots */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Badge pill */
+    .badge-glow {
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+    }
+
+    /* Stats border glow */
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(0, 212, 255, 0.5);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Animated ring */
+    .ring-animated {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      background: rgba(2, 4, 9, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease, padding 0.4s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(2, 4, 9, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Nav link underline animation */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #00d4ff, #a855f7);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      min-width: 200px;
+      background: rgba(8, 10, 22, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 16px;
+      padding: 8px;
+      z-index: 100;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 58, 237, 0.08);
+    }
+
+    .dropdown-menu::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 6px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8125rem;
+      color: #9ca3af;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(0, 212, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .dropdown-item .di-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    /* Mobile drawer */
+    #mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    #drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.35s ease;
+    }
+
+    #drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      background: rgba(8, 10, 22, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(168, 85, 247, 0.2);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 80px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #mobile-drawer.open {
+      pointer-events: all;
+    }
+
+    #mobile-drawer.open #drawer-backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    #mobile-drawer.open #drawer-panel {
+      transform: translateX(0);
+    }
+
+    .mob-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #9ca3af;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mob-link:hover {
+      color: #fff;
+    }
+
+    .mob-link span.arrow {
+      font-size: 0.75rem;
+      opacity: 0.5;
+    }
+
+    /* Hamburger animation */
+    .ham-line {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    #ham-btn.open .ham-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    #ham-btn.open .ham-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #ham-btn.open .ham-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Initial hidden for fade-up */
+    .fade-init {
+      opacity: 0;
+    }
+
+    /* Typing cursor */
+    .cursor-blink::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+      color: #00d4ff;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #020409;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #7c3aed;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white overflow-x-hidden">
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-6">
+
+      <!-- ── Logo ── -->
+      <a href="index.html" id="nav-logo" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="relative w-9 h-9">
+          <!-- glow ring behind logo -->
+          <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] blur-md opacity-50">
+          </div>
+          <div
+            class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+        </div>
+        <span class="font-display font-bold text-[1.1rem] tracking-tight">
+          Future<span class="text-neon-gradient">Me</span> <span class="text-white">AI</span>
+        </span>
+      </a>
+
+      <!-- ── Desktop Links ── -->
+      <div class="hidden lg:flex items-center gap-1 text-sm text-gray-400 flex-1 justify-center">
+
+        <!-- Features dropdown -->
+        <div class="nav-dropdown">
+          <button class="nav-link flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">
+            Features
+            <svg class="w-3.5 h-3.5 opacity-50 transition-transform group-hover:rotate-180" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#00d4ff]/10 text-[#00d4ff]">🧠</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">AI Coach</p>
+                <p class="text-gray-500 text-[11px]">Personalized growth plans</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#a855f7]/10 text-[#a855f7]">⚡</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Smart Automation</p>
+                <p class="text-gray-500 text-[11px]">Automate repetitive tasks</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-emerald-500/10 text-emerald-400">📊</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Analytics</p>
+                <p class="text-gray-500 text-[11px]">Deep progress insights</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-rose-500/10 text-rose-400">🎯</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Goal Tracking</p>
+                <p class="text-gray-500 text-[11px]">Set, track & hit goals</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">How It Works</a>
+        <a href="#" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Pricing</a>
+        <a href="chat.html" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Chat</a>
+        <a href="timeline.html" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Timeline</a>
+
+        <!-- Resources dropdown -->
+        <div class="nav-dropdown">
+          <button class="nav-link flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">
+            Resources
+            <svg class="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#00d4ff]/10 text-[#00d4ff]">📝</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Blog</p>
+                <p class="text-gray-500 text-[11px]">Insights & updates</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#a855f7]/10 text-[#a855f7]">📚</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Docs</p>
+                <p class="text-gray-500 text-[11px]">API & integrations</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-amber-500/10 text-amber-400">💬</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Community</p>
+                <p class="text-gray-500 text-[11px]">Join 50K+ members</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Enterprise</a>
+      </div>
+
+      <!-- ── Right: Auth + CTA ── -->
+      <div class="hidden lg:flex items-center gap-3 flex-shrink-0">
+        <a href="#" id="signin-link"
+          class="nav-link text-sm text-gray-400 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Sign In</a>
+        <a href="#" id="nav-cta"
+          class="btn-glow text-white text-sm font-semibold px-5 py-2.5 rounded-full flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Get Started Free
+        </a>
+      </div>
+
+      <!-- ── Mobile: Hamburger ── -->
+      <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 rounded-lg hover:bg-white/5 transition-all"
+        aria-label="Toggle menu">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ░░ MOBILE DRAWER ░░ -->
+  <div id="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <div id="drawer-backdrop"></div>
+    <div id="drawer-panel">
+      <!-- Drawer logo -->
+      <div class="absolute top-5 left-7 flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-base">Future<span class="text-neon-gradient">Me</span> AI</span>
+      </div>
+      <!-- Close btn -->
+      <button id="drawer-close"
+        class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Links -->
+      <a href="#" class="mob-link">Features <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">How It Works <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">Pricing <span class="arrow">›</span></a>
+      <a href="chat.html" class="mob-link">Chat <span class="arrow">›</span></a>
+      <a href="timeline.html" class="mob-link">Timeline <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">Resources <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">Enterprise <span class="arrow">›</span></a>
+
+      <!-- Auth CTA -->
+      <div class="mt-auto pt-8 space-y-3">
+        <a href="#"
+          class="block text-center text-sm text-gray-300 py-3 rounded-2xl border border-white/10 hover:border-[#a855f7]/50 hover:bg-white/5 transition-all">Sign
+          In</a>
+        <a href="#" class="btn-glow block text-center text-white text-sm font-semibold py-3.5 rounded-2xl">
+          🚀 Get Started Free
+        </a>
+      </div>
+
+      <!-- Version badge -->
+      <p class="text-center text-gray-600 text-[11px] mt-6">FutureMe AI v2.0 — GPT-5 Powered</p>
+    </div>
+  </div>
+
+  <!-- ░░ HERO SECTION ░░ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+
+    <!-- Background: grid mesh -->
+    <div class="absolute inset-0 grid-overlay opacity-60"></div>
+
+    <!-- Background: hero image overlay -->
+    <div class="absolute inset-0 bg-cover bg-center opacity-15" style="background-image: url('hero_bg.png')"></div>
+
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#020409]/40 to-[#020409]"></div>
+
+    <!-- Ambient orbs -->
+    <div class="orb-blue w-[600px] h-[600px] top-[-100px] left-[-150px] animate-pulse-slow"></div>
+    <div class="orb-purple w-[700px] h-[700px] bottom-[-200px] right-[-200px] animate-pulse-slow"
+      style="animation-delay:2s"></div>
+    <div class="orb-blue w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-40"></div>
+
+    <!-- Floating particles -->
+    <div class="particle w-1.5 h-1.5 bg-[#00d4ff] opacity-70 top-[20%] left-[15%]" style="--dur:7s;--delay:0s"></div>
+    <div class="particle w-1 h-1 bg-[#a855f7] opacity-60 top-[60%] left-[8%]" style="--dur:9s;--delay:1.5s"></div>
+    <div class="particle w-2 h-2 bg-[#00d4ff] opacity-50 top-[35%] right-[12%]" style="--dur:6s;--delay:0.8s"></div>
+    <div class="particle w-1 h-1 bg-[#a855f7] opacity-80 top-[75%] right-[20%]" style="--dur:8s;--delay:2s"></div>
+    <div class="particle w-1.5 h-1.5 bg-[#7c3aed] opacity-60 top-[15%] right-[35%]" style="--dur:11s;--delay:0.3s">
+    </div>
+    <div class="particle w-1 h-1 bg-[#00d4ff] opacity-50 bottom-[25%] left-[30%]" style="--dur:7.5s;--delay:3s"></div>
+
+    <!-- Main content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-16">
+
+      <!-- LEFT: Text content -->
+      <div class="flex-1 text-center lg:text-left space-y-8">
+
+        <!-- Badge -->
+        <div
+          class="fade-init inline-flex items-center gap-2 badge-glow px-4 py-2 rounded-full text-sm font-medium text-[#00d4ff]"
+          id="badge">
+          <span class="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse inline-block"></span>
+          Now with GPT-5 Integration &nbsp;·&nbsp; v2.0 Live
+        </div>
+
+        <!-- Headline -->
+        <div class="fade-init space-y-2" id="headline">
+          <h1 class="font-display font-900 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-none tracking-tight">
+            <span class="text-white">Evolve</span><br />
+            <span class="text-animated-gradient">Beyond Limits</span>
+          </h1>
+          <p class="text-gray-400 text-base sm:text-lg lg:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed mt-6">
+            FutureMe AI is your personal intelligence engine — adapting to your goals, accelerating your growth, and
+            reshaping what's possible for
+            <span class="text-white font-semibold cursor-blink" id="typing-word">you</span>.
+          </p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="fade-init flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" id="cta-buttons">
+          <a href="#" id="hero-cta-primary"
+            class="btn-glow inline-flex items-center justify-center gap-2 text-white font-semibold px-8 py-4 rounded-2xl text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Start for Free
+          </a>
+          <a href="#" id="hero-cta-demo"
+            class="btn-ghost inline-flex items-center justify-center gap-2 font-semibold px-8 py-4 rounded-2xl text-base">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Watch Demo
+          </a>
+        </div>
+
+        <!-- Social proof -->
+        <div class="fade-init flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start"
+          id="social-proof">
+          <!-- Avatars -->
+          <div class="flex -space-x-3">
+            <div
+              class="w-9 h-9 rounded-full border-2 border-[#020409] bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center text-xs font-bold">
+              AK</div>
+            <div
+              class="w-9 h-9 rounded-full border-2 border-[#020409] bg-gradient-to-br from-[#a855f7] to-[#00d4ff] flex items-center justify-center text-xs font-bold">
+              JM</div>
+            <div
+              class="w-9 h-9 rounded-full border-2 border-[#020409] bg-gradient-to-br from-[#7c3aed] to-[#a855f7] flex items-center justify-center text-xs font-bold">
+              SR</div>
+            <div
+              class="w-9 h-9 rounded-full border-2 border-[#020409] bg-gradient-to-br from-[#00d4ff] to-[#a855f7] flex items-center justify-center text-xs font-bold">
+              PL</div>
+            <div
+              class="w-9 h-9 rounded-full border-2 border-[#020409] bg-[#1a1a2e] flex items-center justify-center text-xs text-gray-400 font-semibold">
+              +2k</div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1 text-yellow-400 text-sm">
+              ★★★★★
+              <span class="text-gray-300 ml-1 font-semibold">4.9/5</span>
+            </div>
+            <p class="text-gray-500 text-xs">from 2,000+ early adopters</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Visual card -->
+      <div class="flex-1 flex items-center justify-center relative w-full max-w-lg lg:max-w-none">
+
+        <!-- Floating ring decorations -->
+        <div class="absolute w-80 h-80 sm:w-96 sm:h-96 rounded-full border border-[#00d4ff]/10 ring-animated"></div>
+        <div class="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-[#a855f7]/15"
+          style="animation: float 7s ease-in-out infinite reverse"></div>
+
+        <!-- Main glass card -->
+        <div class="glass rounded-3xl p-6 sm:p-8 w-full max-w-sm sm:max-w-md relative z-10 shadow-2xl animate-float">
+
+          <!-- Card header -->
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-white font-semibold text-sm">AI Coach</p>
+                <p class="text-gray-500 text-xs">Personalized · Real-time</p>
+              </div>
+            </div>
+            <span class="flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Active
+            </span>
+          </div>
+
+          <!-- Insight prompt area -->
+          <div class="bg-black/30 rounded-2xl p-4 mb-4 border border-white/5">
+            <p class="text-gray-400 text-xs mb-2 font-medium uppercase tracking-wider">Today's Insight</p>
+            <p class="text-white text-sm leading-relaxed">
+              Based on your patterns, you're most focused between <span class="text-[#00d4ff] font-semibold">9–11
+                AM</span>. I've scheduled your deep work blocks and cleared low-priority tasks automatically.
+            </p>
+          </div>
+
+          <!-- Skill radar mini bars -->
+          <div class="space-y-3 mb-5">
+            <p class="text-gray-500 text-xs font-medium uppercase tracking-wider">Growth Metrics</p>
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs text-gray-400 mb-1">
+                  <span>Focus Score</span><span class="text-[#00d4ff]">87%</span>
+                </div>
+                <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                  <div class="h-full w-[87%] rounded-full bg-gradient-to-r from-[#00d4ff] to-[#7c3aed]"
+                    style="box-shadow:0 0 8px rgba(0,212,255,0.5)"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-gray-400 mb-1">
+                  <span>Skill Velocity</span><span class="text-[#a855f7]">72%</span>
+                </div>
+                <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                  <div class="h-full w-[72%] rounded-full bg-gradient-to-r from-[#a855f7] to-[#7c3aed]"
+                    style="box-shadow:0 0 8px rgba(168,85,247,0.5)"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-gray-400 mb-1">
+                  <span>Goal Alignment</span><span class="text-emerald-400">94%</span>
+                </div>
+                <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                  <div class="h-full w-[94%] rounded-full bg-gradient-to-r from-emerald-400 to-[#00d4ff]"
+                    style="box-shadow:0 0 8px rgba(52,211,153,0.4)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action pill row -->
+          <div class="flex gap-2">
+            <button
+              class="flex-1 text-xs font-semibold py-2.5 rounded-xl bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] text-white transition hover:opacity-90">
+              View Plan
+            </button>
+            <a href="chat.html"
+              class="flex-1 text-xs font-semibold py-2.5 rounded-xl border border-white/10 text-gray-300 hover:border-[#a855f7] transition">
+              Chat with AI
+            </a>
+          </div>
+
+          <!-- Floating badge top-right -->
+          <div
+            class="absolute -top-4 -right-4 glass px-3 py-2 rounded-xl text-xs font-semibold text-[#00d4ff] border border-[#00d4ff]/20 shadow-lg">
+            🚀 +34% this week
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="absolute bottom-10 left-0 right-0 z-10 px-6">
+      <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="stat-card rounded-2xl px-5 py-4 text-center">
+          <p class="font-display font-700 text-2xl text-neon-gradient">50K+</p>
+          <p class="text-gray-500 text-xs mt-1">Active Users</p>
+        </div>
+        <div class="stat-card rounded-2xl px-5 py-4 text-center">
+          <p class="font-display font-700 text-2xl text-neon-gradient">3.2M</p>
+          <p class="text-gray-500 text-xs mt-1">Goals Achieved</p>
+        </div>
+        <div class="stat-card rounded-2xl px-5 py-4 text-center">
+          <p class="font-display font-700 text-2xl text-neon-gradient">98%</p>
+          <p class="text-gray-500 text-xs mt-1">Satisfaction Rate</p>
+        </div>
+        <div class="stat-card rounded-2xl px-5 py-4 text-center">
+          <p class="font-display font-700 text-2xl text-neon-gradient">4.9★</p>
+          <p class="text-gray-500 text-xs mt-1">App Store Rating</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ░░ SCRIPTS ░░ -->
+  <script>
+    // Fade-up on load
+    const fadeEls = ['badge', 'headline', 'cta-buttons', 'social-proof'];
+    fadeEls.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }, 120 * i);
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+    });
+
+    // Typing word cycle
+    const words = ['you', 'creators', 'builders', 'dreamers', 'leaders'];
+    let wi = 0;
+    const typingEl = document.getElementById('typing-word');
+    setInterval(() => {
+      wi = (wi + 1) % words.length;
+      typingEl.style.opacity = '0';
+      typingEl.style.transform = 'translateY(-8px)';
+      typingEl.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      setTimeout(() => {
+        typingEl.textContent = words[wi];
+        typingEl.style.opacity = '1';
+        typingEl.style.transform = 'translateY(0)';
+      }, 320);
+    }, 2500);
+
+    // ── Navbar scroll-shrink ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ── Mobile drawer ──
+    const hamBtn = document.getElementById('ham-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const drawerClose = document.getElementById('drawer-close');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      hamBtn.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      hamBtn.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    hamBtn.addEventListener('click', () => {
+      drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+    drawerClose.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Close drawer on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  </script>
+
+  <!-- ░░ FEATURES SECTION ░░ -->
+  <section id="features" class="relative py-32 overflow-hidden">
+
+    <!-- Background blobs -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-[#00d4ff]/5 blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-[#7c3aed]/8 blur-[100px] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+
+      <!-- Section header -->
+      <div class="text-center mb-20 feat-reveal" style="opacity:0;transform:translateY(30px)">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-5"
+          style="background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;box-shadow:0 0 20px rgba(0,212,255,0.08)">
+          ✦ Everything You Need
+        </span>
+        <h2 class="font-display font-900 text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-5">
+          Built for the <span class="text-animated-gradient">Next Version</span><br />of You
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+          FutureMe AI combines cutting-edge intelligence with intuitive design so you can focus on what matters —
+          growing.
+        </p>
+      </div>
+
+      <!-- Big feature: top spotlight cards (2-col) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+
+        <!-- Card 1: AI Coach -->
+        <div class="feat-reveal feat-card group relative rounded-3xl p-8 overflow-hidden cursor-pointer"
+          style="opacity:0;transform:translateY(30px);background:rgba(255,255,255,0.03);border:1px solid rgba(0,212,255,0.12);transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s">
+          <!-- hover glow bg -->
+          <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            style="background:radial-gradient(ellipse at 30% 40%, rgba(0,212,255,0.07) 0%, transparent 70%)"></div>
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 relative"
+            style="background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(124,58,237,0.15));border:1px solid rgba(0,212,255,0.2)">
+            <svg class="w-7 h-7 text-[#00d4ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-[#00d4ff] mb-3 block">AI Coach</span>
+          <h3 class="font-display font-700 text-2xl text-white mb-3">Your Personal Intelligence Engine</h3>
+          <p class="text-gray-400 leading-relaxed mb-6">Adapts to your habits, learning style, and goals in real time.
+            No generic advice — just hyper-personalized guidance that evolves as you do.</p>
+          <!-- Mini stat pills -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium text-[#00d4ff]"
+              style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2)">🧠 GPT-5 Powered</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium text-[#a855f7]"
+              style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2)">⚡ Real-time
+              Adaptation</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium text-emerald-400"
+              style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2)">✓ 34% faster growth</span>
+          </div>
+          <!-- Bottom accent line -->
+          <div
+            class="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            style="background:linear-gradient(90deg,transparent,#00d4ff,transparent)"></div>
+        </div>
+
+        <!-- Card 2: Smart Automation -->
+        <div class="feat-reveal feat-card group relative rounded-3xl p-8 overflow-hidden cursor-pointer"
+          style="opacity:0;transform:translateY(30px);background:rgba(255,255,255,0.03);border:1px solid rgba(168,85,247,0.12);transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s">
+          <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            style="background:radial-gradient(ellipse at 70% 40%, rgba(168,85,247,0.07) 0%, transparent 70%)"></div>
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
+            style="background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(124,58,237,0.15));border:1px solid rgba(168,85,247,0.2)">
+            <svg class="w-7 h-7 text-[#a855f7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-[#a855f7] mb-3 block">Smart
+            Automation</span>
+          <h3 class="font-display font-700 text-2xl text-white mb-3">Let AI Handle the Routine</h3>
+          <p class="text-gray-400 leading-relaxed mb-6">Automatically reschedule, prioritize, and execute low-value
+            tasks so your energy is always directed toward what moves the needle.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium text-[#a855f7]"
+              style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2)">🔁 Auto-scheduling</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium text-[#00d4ff]"
+              style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2)">📋 Task Prioritization</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium text-amber-400"
+              style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2)">⏱ 3h saved/day</span>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            style="background:linear-gradient(90deg,transparent,#a855f7,transparent)"></div>
+        </div>
+      </div>
+
+      <!-- Bottom 3-col smaller cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Card 3: Deep Analytics -->
+        <div class="feat-reveal feat-card group relative rounded-3xl p-7 overflow-hidden cursor-pointer"
+          style="opacity:0;transform:translateY(30px);background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.12);transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s">
+          <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            style="background:radial-gradient(ellipse at 50% 0%, rgba(52,211,153,0.06) 0%, transparent 70%)"></div>
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+            style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2)">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-700 text-xl text-white mb-2">Deep Analytics</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Visualize your growth across every dimension — focus,
+            energy, skill velocity, and more — with beautiful real-time dashboards.</p>
+          <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+            Live progress tracking
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            style="background:linear-gradient(90deg,transparent,#34d399,transparent)"></div>
+        </div>
+
+        <!-- Card 4: Goal Tracking -->
+        <div class="feat-reveal feat-card group relative rounded-3xl p-7 overflow-hidden cursor-pointer"
+          style="opacity:0;transform:translateY(30px);background:rgba(255,255,255,0.03);border:1px solid rgba(251,191,36,0.12);transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s">
+          <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            style="background:radial-gradient(ellipse at 50% 0%, rgba(251,191,36,0.06) 0%, transparent 70%)"></div>
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+            style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2)">
+            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-700 text-xl text-white mb-2">Goal Tracking</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">Break big dreams into micro-milestones. AI checks in,
+            nudges you forward, and celebrates wins to keep motivation sky-high.</p>
+          <div class="flex items-center gap-2 text-amber-400 text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+            3.2M goals achieved
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            style="background:linear-gradient(90deg,transparent,#fbbf24,transparent)"></div>
+        </div>
+
+        <!-- Card 5: Integrations -->
+        <div
+          class="feat-reveal feat-card group relative rounded-3xl p-7 overflow-hidden cursor-pointer sm:col-span-2 lg:col-span-1"
+          style="opacity:0;transform:translateY(30px);background:rgba(255,255,255,0.03);border:1px solid rgba(244,63,94,0.12);transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s">
+          <div
+            class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            style="background:radial-gradient(ellipse at 50% 0%, rgba(244,63,94,0.06) 0%, transparent 70%)"></div>
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+            style="background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.2)">
+            <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+          </div>
+          <h3 class="font-display font-700 text-xl text-white mb-2">100+ Integrations</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Connect Notion, Slack, Google Calendar, GitHub, and
+            more. FutureMe AI meets you exactly where you already work.</p>
+          <!-- Integration logos row -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs text-gray-300 font-medium"
+              style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08)">📓 Notion</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs text-gray-300 font-medium"
+              style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08)">💬 Slack</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs text-gray-300 font-medium"
+              style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08)">📅 Calendar</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs text-gray-300 font-medium"
+              style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08)">🐙 GitHub</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs text-gray-400 font-medium"
+              style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06)">+96 more →</span>
+          </div>
+          <div
+            class="absolute bottom-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            style="background:linear-gradient(90deg,transparent,#f43f5e,transparent)"></div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA strip -->
+      <div
+        class="feat-reveal mt-16 rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6"
+        style="opacity:0;transform:translateY(30px);background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(124,58,237,0.08));border:1px solid rgba(168,85,247,0.2)">
+        <div>
+          <h3 class="font-display font-700 text-2xl text-white mb-1">Ready to evolve?</h3>
+          <p class="text-gray-400 text-sm">Join 50,000+ people already using FutureMe AI to unlock their potential.</p>
+        </div>
+        <a href="#"
+          class="btn-glow flex-shrink-0 text-white font-semibold px-8 py-3.5 rounded-2xl text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Start for Free
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="relative z-10 w-full border-t border-white/10 bg-black/40 backdrop-blur-md mt-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+        <!-- About Column -->
+        <div class="space-y-4 col-span-1 md:col-span-2">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <div class="relative w-8 h-8">
+              <div class="absolute inset-0 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] blur-sm opacity-50">
+              </div>
+              <div
+                class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center shadow-lg">
+                <svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+            </div>
+            <span class="font-display font-bold text-[1rem] tracking-tight">
+              Future<span class="text-neon-gradient">Me</span> AI
+            </span>
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Evolve beyond limits. FutureMe AI is a next-generation growth engine powered by adaptive artificial
+            intelligence, personalized to map and accelerate your career pathway.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="space-y-4">
+          <h4 class="font-display font-bold text-sm tracking-wider uppercase text-white">Ecosystem</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="index.html#features" class="text-gray-400 hover:text-[#00d4ff] transition-colors">Features</a>
+            </li>
+            <li>
+              <a href="chat.html" class="text-gray-400 hover:text-[#00d4ff] transition-colors">AI Chat Coach</a>
+            </li>
+            <li>
+              <a href="timeline.html" class="text-gray-400 hover:text-[#00d4ff] transition-colors">Evolution
+                Timeline</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="space-y-4">
+          <h4 class="font-display font-bold text-sm tracking-wider uppercase text-white">Connect</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li>Email: <a href="mailto:support@futureme.ai"
+                class="text-gray-400 hover:text-[#a855f7] transition-colors">support@futureme.ai</a></li>
+            <li>Status: <span class="text-emerald-400 font-medium flex items-center gap-1.5 mt-1"><span
+                  class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span> All Systems
+                Operational</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div
+        class="border-t border-white/5 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 FutureMe AI. All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Features scroll-reveal
+    const featItems = document.querySelectorAll('.feat-reveal');
+    const featObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, 80 * Array.from(featItems).indexOf(entry.target));
+          featObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    featItems.forEach(el => featObs.observe(el));
+
+    // Card hover border glow
+    document.querySelectorAll('.feat-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-4px)';
+        card.style.boxShadow = '0 20px 60px rgba(0,0,0,0.3)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0)';
+        card.style.boxShadow = 'none';
+      });
+    });
+  </script>
+
+</body>
+
+</html>

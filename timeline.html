@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FutureMe AI — Evolution Timeline</title>
+  <meta name="description"
+    content="Visualize your progression, milestones, and AI-assisted evolution stages over time with FutureMe AI." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;900&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              blue: '#00d4ff',
+              purple: '#a855f7',
+              glow: '#7c3aed',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4,0,0.6,1) infinite',
+            'gradient-shift': 'gradientShift 8s ease infinite',
+            'orbit': 'orbit 12s linear infinite',
+            'orbit-reverse': 'orbit 18s linear infinite reverse',
+            'fade-up': 'fadeUp 0.9s ease forwards',
+            'fade-up-delay': 'fadeUp 0.9s ease 0.25s forwards',
+            'fade-up-delay2': 'fadeUp 0.9s ease 0.5s forwards',
+          },
+          keyframes: {
+            float: {
+              '0%,100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-18px)' },
+            },
+            gradientShift: {
+              '0%,100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            },
+            orbit: {
+              '0%': { transform: 'rotate(0deg) translateX(120px) rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg) translateX(120px) rotate(-360deg)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(32px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #020409;
+    }
+
+    /* Neon text gradient */
+    .text-neon-gradient {
+      background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animated gradient headline */
+    .text-animated-gradient {
+      background: linear-gradient(270deg, #00d4ff, #a855f7, #7c3aed, #00d4ff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    /* Glass card */
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glow button */
+    .btn-glow {
+      position: relative;
+      background: linear-gradient(135deg, #00d4ff, #7c3aed);
+      transition: all 0.3s ease;
+    }
+
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #00d4ff, #a855f7, #7c3aed);
+      filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-glow:hover::before {
+      opacity: 0.8;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.35);
+    }
+
+    /* Ghost button */
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #a855f7;
+      transition: all 0.3s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: #a855f7;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Orb glows */
+    .orb-blue {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.25) 0%, transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .orb-purple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    /* Mesh grid overlay */
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Particle dots */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Badge pill */
+    .badge-glow {
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      background: rgba(2, 4, 9, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease, padding 0.4s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(2, 4, 9, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Nav link underline animation */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #00d4ff, #a855f7);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff;
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      min-width: 200px;
+      background: rgba(8, 10, 22, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 16px;
+      padding: 8px;
+      z-index: 100;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 58, 237, 0.08);
+    }
+
+    .dropdown-menu::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 6px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.8125rem;
+      color: #9ca3af;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(0, 212, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .dropdown-item .di-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    /* Mobile drawer */
+    #mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    #drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background 0.35s ease;
+    }
+
+    #drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      background: rgba(8, 10, 22, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(168, 85, 247, 0.2);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 80px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #mobile-drawer.open {
+      pointer-events: all;
+    }
+
+    #mobile-drawer.open #drawer-backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    #mobile-drawer.open #drawer-panel {
+      transform: translateX(0);
+    }
+
+    .mob-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #9ca3af;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mob-link:hover {
+      color: #fff;
+    }
+
+    .mob-link span.arrow {
+      font-size: 0.75rem;
+      opacity: 0.5;
+    }
+
+    /* Hamburger animation */
+    .ham-line {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    #ham-btn.open .ham-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    #ham-btn.open .ham-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #ham-btn.open .ham-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #020409;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #7c3aed;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white overflow-x-hidden">
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-6">
+
+      <!-- ── Logo ── -->
+      <a href="index.html" id="nav-logo" class="flex items-center gap-2.5 flex-shrink-0">
+        <div class="relative w-9 h-9">
+          <!-- glow ring behind logo -->
+          <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] blur-md opacity-50">
+          </div>
+          <div
+            class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+        </div>
+        <span class="font-display font-bold text-[1.1rem] tracking-tight">
+          Future<span class="text-neon-gradient">Me</span> <span class="text-white">AI</span>
+        </span>
+      </a>
+
+      <!-- ── Desktop Links ── -->
+      <div class="hidden lg:flex items-center gap-1 text-sm text-gray-400 flex-1 justify-center">
+
+        <!-- Features dropdown -->
+        <div class="nav-dropdown">
+          <button class="nav-link flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">
+            Features
+            <svg class="w-3.5 h-3.5 opacity-50 transition-transform group-hover:rotate-180" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#00d4ff]/10 text-[#00d4ff]">🧠</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">AI Coach</p>
+                <p class="text-gray-500 text-[11px]">Personalized growth plans</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#a855f7]/10 text-[#a855f7]">⚡</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Smart Automation</p>
+                <p class="text-gray-500 text-[11px]">Automate repetitive tasks</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-emerald-500/10 text-emerald-400">📊</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Analytics</p>
+                <p class="text-gray-500 text-[11px]">Deep progress insights</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-rose-500/10 text-rose-400">🎯</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Goal Tracking</p>
+                <p class="text-gray-500 text-[11px]">Set, track & hit goals</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">How It Works</a>
+        <a href="#" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Pricing</a>
+        <a href="chat.html" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Chat</a>
+        <a href="timeline.html"
+          class="nav-link active px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Timeline</a>
+
+        <!-- Resources dropdown -->
+        <div class="nav-dropdown">
+          <button class="nav-link flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">
+            Resources
+            <svg class="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#00d4ff]/10 text-[#00d4ff]">📝</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Blog</p>
+                <p class="text-gray-500 text-[11px]">Insights & updates</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-[#a855f7]/10 text-[#a855f7]">📚</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Docs</p>
+                <p class="text-gray-500 text-[11px]">API & integrations</p>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <span class="di-icon bg-amber-500/10 text-amber-400">💬</span>
+              <div>
+                <p class="text-white text-xs font-semibold mb-0.5">Community</p>
+                <p class="text-gray-500 text-[11px]">Join 50K+ members</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Enterprise</a>
+      </div>
+
+      <!-- ── Right: Auth + CTA ── -->
+      <div class="hidden lg:flex items-center gap-3 flex-shrink-0">
+        <a href="#" id="signin-link"
+          class="nav-link text-sm text-gray-400 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">Sign In</a>
+        <a href="#" id="nav-cta"
+          class="btn-glow text-white text-sm font-semibold px-5 py-2.5 rounded-full flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Get Started Free
+        </a>
+      </div>
+
+      <!-- ── Mobile: Hamburger ── -->
+      <button id="ham-btn" class="lg:hidden flex flex-col gap-[5px] p-2 rounded-lg hover:bg-white/5 transition-all"
+        aria-label="Toggle menu">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ░░ MOBILE DRAWER ░░ -->
+  <div id="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+    <div id="drawer-backdrop"></div>
+    <div id="drawer-panel">
+      <!-- Drawer logo -->
+      <div class="absolute top-5 left-7 flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-base">Future<span class="text-neon-gradient">Me</span> AI</span>
+      </div>
+      <!-- Close btn -->
+      <button id="drawer-close"
+        class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Links -->
+      <a href="#" class="mob-link">Features <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">How It Works <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">Pricing <span class="arrow">›</span></a>
+      <a href="chat.html" class="mob-link">Chat <span class="arrow">›</span></a>
+      <a href="timeline.html" class="mob-link text-white">Timeline <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">Resources <span class="arrow">›</span></a>
+      <a href="#" class="mob-link">Enterprise <span class="arrow">›</span></a>
+
+      <!-- Auth CTA -->
+      <div class="mt-auto pt-8 space-y-3">
+        <a href="#"
+          class="block text-center text-sm text-gray-300 py-3 rounded-2xl border border-white/10 hover:border-[#a855f7]/50 hover:bg-white/5 transition-all">Sign
+          In</a>
+        <a href="#" class="btn-glow block text-center text-white text-sm font-semibold py-3.5 rounded-2xl">
+          🚀 Get Started Free
+        </a>
+      </div>
+
+      <!-- Version badge -->
+      <p class="text-center text-gray-600 text-[11px] mt-6">FutureMe AI v2.0 — GPT-5 Powered</p>
+    </div>
+  </div>
+
+  <!-- ░░ TIMELINE SECTION ░░ -->
+  <main class="relative min-h-screen pt-32 pb-20 overflow-hidden flex flex-col items-center">
+
+    <!-- Background: grid mesh -->
+    <div class="absolute inset-0 grid-overlay opacity-60"></div>
+
+    <!-- Ambient orbs -->
+    <div class="orb-blue w-[600px] h-[600px] top-[-100px] left-[-150px] animate-pulse-slow"></div>
+    <div class="orb-purple w-[700px] h-[700px] bottom-[-200px] right-[-200px] animate-pulse-slow"
+      style="animation-delay:2s"></div>
+    <div class="orb-blue w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-35"></div>
+
+    <!-- Floating particles -->
+    <div class="particle w-1.5 h-1.5 bg-[#00d4ff] opacity-70 top-[20%] left-[15%]" style="--dur:7s;--delay:0s"></div>
+    <div class="particle w-1 h-1 bg-[#a855f7] opacity-60 top-[60%] left-[8%]" style="--dur:9s;--delay:1.5s"></div>
+    <div class="particle w-2 h-2 bg-[#00d4ff] opacity-50 top-[35%] right-[12%]" style="--dur:6s;--delay:0.8s"></div>
+    <div class="particle w-1 h-1 bg-[#a855f7] opacity-80 top-[75%] right-[20%]" style="--dur:8s;--delay:2s"></div>
+    <div class="particle w-1.5 h-1.5 bg-[#7c3aed] opacity-60 top-[15%] right-[35%]" style="--dur:11s;--delay:0.3s">
+    </div>
+    <div class="particle w-1 h-1 bg-[#00d4ff] opacity-50 bottom-[25%] left-[30%]" style="--dur:7.5s;--delay:3s"></div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-6 flex-1 flex flex-col items-center">
+
+      <!-- Page Title Header -->
+      <header class="text-center max-w-2xl mx-auto mb-16 space-y-5">
+        <!-- Badge -->
+        <div
+          class="inline-flex items-center gap-2 badge-glow px-4 py-2 rounded-full text-sm font-medium text-[#00d4ff]">
+          <span class="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse inline-block"></span>
+          Evolutions & Milestones
+        </div>
+        <!-- Title -->
+        <h1 class="font-display font-900 text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">
+          Your Growth <span class="text-animated-gradient">Timeline</span>
+        </h1>
+        <!-- Subtitle -->
+        <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+          Track your personal progression, view key milestones, and map out your AI-projected evolution pathway.
+        </p>
+      </header>
+      <!-- Control Panel -->
+      <section
+        class="glass rounded-3xl p-6 sm:p-8 w-full max-w-3xl mb-16 relative z-20 border border-[#00d4ff]/10 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+
+          <!-- Current Age Input -->
+          <div class="space-y-2">
+            <label for="current-age" class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Current
+              Age</label>
+            <div
+              class="relative rounded-xl bg-black/40 border border-white/10 focus-within:border-[#00d4ff]/60 focus-within:shadow-[0_0_15px_rgba(0,212,255,0.15)] transition-all">
+              <input type="number" id="current-age" min="1" max="120" placeholder="e.g. 25"
+                class="w-full bg-transparent px-4 py-3 text-white text-sm outline-none placeholder:text-gray-600 appearance-none font-medium" />
+            </div>
+          </div>
+
+          <!-- Future Horizon Dropdown -->
+          <div class="space-y-2">
+            <label for="future-years" class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Future
+              Horizon</label>
+            <div
+              class="relative rounded-xl bg-black/40 border border-white/10 focus-within:border-[#7c3aed]/60 focus-within:shadow-[0_0_15px_rgba(124,58,237,0.15)] transition-all">
+              <select id="future-years"
+                class="w-full bg-transparent px-4 py-3 text-white text-sm outline-none font-medium cursor-pointer appearance-none">
+                <option class="bg-[#0c0f1d] text-white" value="1">1 Year Horizon</option>
+                <option class="bg-[#0c0f1d] text-white" value="5" selected>5 Years Horizon</option>
+                <option class="bg-[#0c0f1d] text-white" value="10">10 Years Horizon</option>
+                <option class="bg-[#0c0f1d] text-white" value="20">20 Years Horizon</option>
+              </select>
+              <!-- custom arrow icon -->
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Button -->
+          <div>
+            <button id="generate-btn"
+              class="btn-glow w-full text-white text-sm font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 h-[48px] transition-all duration-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Generate Timeline
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Evolution Focus (Optional) -->
+        <div class="mt-4 border-t border-white/5 pt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1 max-w-md">
+            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Evolution Focus (Optional)</span>
+            <p class="text-[11px] text-gray-400">Tailor predictions around career path (e.g. Technology, Wellness,
+              Creative, Finance).</p>
+          </div>
+          <div
+            class="relative rounded-xl bg-black/40 border border-white/10 focus-within:border-[#00d4ff]/60 focus-within:shadow-[0_0_15px_rgba(0,212,255,0.15)] transition-all min-w-[240px] w-full md:w-auto">
+            <input type="text" id="evolution-focus" placeholder="e.g. Technology & Startup"
+              class="w-full bg-transparent px-4 py-2 text-white text-xs outline-none placeholder:text-gray-600 font-medium" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Container to append cards into -->
+      <div id="timeline-container"
+        class="relative space-y-16 pl-10 md:pl-0 w-full before:absolute before:top-0 before:bottom-0 before:left-[-14px] md:before:left-1/2 md:before:-translate-x-1/2 before:w-[2px] before:bg-gradient-to-b before:from-[#00d4ff]/20 before:via-[#a855f7]/20 before:to-[#7c3aed]/10">
+
+        <!-- Card 1: 2027 (Left aligned on desktop, Neon Blue dot/accent) -->
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between w-full">
+          <!-- Central Dot -->
+          <div
+            class="absolute left-[-24px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-r from-[#00d4ff] to-[#7c3aed] border-4 border-[#020409] shadow-[0_0_12px_rgba(0,212,255,0.8)] z-20">
+          </div>
+
+          <!-- Left block -->
+          <div class="w-full md:w-1/2 md:pr-12 text-left md:text-right">
+            <div
+              class="glass rounded-3xl p-6 border border-[#00d4ff]/20 hover:border-[#00d4ff]/40 transition-all duration-300 shadow-[0_0_30px_rgba(0,212,255,0.04)] hover:shadow-[0_0_30px_rgba(0,212,255,0.12)] hover:-translate-y-1 text-left md:text-right">
+              <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#00d4ff]/10 text-[#00d4ff] mb-3">2027</span>
+              <h3 class="text-white font-display font-bold text-xl mb-2">First AI Engineer Role</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Bridge human intent with neural architectures. Launching highly-optimized production agents that scale
+                automatically.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right block -->
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+        <!-- Card 2: 2029 (Right aligned on desktop, Neon Purple dot/accent) -->
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between w-full">
+          <!-- Central Dot -->
+          <div
+            class="absolute left-[-24px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-r from-[#a855f7] to-[#7c3aed] border-4 border-[#020409] shadow-[0_0_12px_rgba(168,85,247,0.8)] z-20">
+          </div>
+
+          <!-- Left block -->
+          <div class="hidden md:block md:w-1/2"></div>
+
+          <!-- Right block -->
+          <div class="w-full md:w-1/2 md:pl-12">
+            <div
+              class="glass rounded-3xl p-6 border border-[#a855f7]/20 hover:border-[#a855f7]/40 transition-all duration-300 shadow-[0_0_30px_rgba(168,85,247,0.04)] hover:shadow-[0_0_30px_rgba(168,85,247,0.12)] hover:-translate-y-1 text-left">
+              <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#a855f7]/10 text-[#a855f7] mb-3">2029</span>
+              <h3 class="text-white font-display font-bold text-xl mb-2">Startup Launch</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Deploy a swarm of autonomous agent networks running on decentralized hardware. Decouple growth from
+                human overhead.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: 2032 (Left aligned on desktop, Emerald Green dot/accent) -->
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between w-full">
+          <!-- Central Dot -->
+          <div
+            class="absolute left-[-24px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-r from-[#10b981] to-[#00d4ff] border-4 border-[#020409] shadow-[0_0_12px_rgba(16,185,129,0.8)] z-20">
+          </div>
+
+          <!-- Left block -->
+          <div class="w-full md:w-1/2 md:pr-12 text-left md:text-right">
+            <div
+              class="glass rounded-3xl p-6 border border-emerald-500/20 hover:border-emerald-500/40 transition-all duration-300 shadow-[0_0_30px_rgba(16,185,129,0.04)] hover:shadow-[0_0_30px_rgba(16,185,129,0.12)] hover:-translate-y-1 text-left md:text-right">
+              <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 mb-3">2032</span>
+              <h3 class="text-white font-display font-bold text-xl mb-2">Career Breakthrough</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Pioneer neuro-symbolic coding frameworks, merging deep learning with logical reasoning for bulletproof
+                self-healing software.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right block -->
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+
+        <!-- Card 4: 2035 (Right aligned on desktop, Neon Rose dot/accent) -->
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between w-full">
+          <!-- Central Dot -->
+          <div
+            class="absolute left-[-24px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-r from-[#f43f5e] to-[#a855f7] border-4 border-[#020409] shadow-[0_0_12px_rgba(244,63,94,0.8)] z-20">
+          </div>
+
+          <!-- Left block -->
+          <div class="hidden md:block md:w-1/2"></div>
+
+          <!-- Right block -->
+          <div class="w-full md:w-1/2 md:pl-12">
+            <div
+              class="glass rounded-3xl p-6 border border-rose-500/20 hover:border-rose-500/40 transition-all duration-300 shadow-[0_0_30px_rgba(244,63,94,0.04)] hover:shadow-[0_0_30px_rgba(244,63,94,0.12)] hover:-translate-y-1 text-left">
+              <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 mb-3">2035</span>
+              <h3 class="text-white font-display font-bold text-xl mb-2">Industry Leadership</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Directing large-scale synthetic intelligence initiatives, shaping global standards for ethical,
+                adaptive, and anti-fragile agent networks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="relative z-10 w-full border-t border-white/10 bg-black/40 backdrop-blur-md mt-20">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+        <!-- About Column -->
+        <div class="space-y-4 col-span-1 md:col-span-2">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <div class="relative w-8 h-8">
+              <div class="absolute inset-0 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] blur-sm opacity-50">
+              </div>
+              <div
+                class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#7c3aed] flex items-center justify-center shadow-lg">
+                <svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                  stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+            </div>
+            <span class="font-display font-bold text-[1rem] tracking-tight">
+              Future<span class="text-neon-gradient">Me</span> AI
+            </span>
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Evolve beyond limits. FutureMe AI is a next-generation growth engine powered by adaptive artificial
+            intelligence, personalized to map and accelerate your career pathway.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="space-y-4">
+          <h4 class="font-display font-bold text-sm tracking-wider uppercase text-white">Ecosystem</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a href="index.html#features" class="text-gray-400 hover:text-[#00d4ff] transition-colors">Features</a>
+            </li>
+            <li>
+              <a href="chat.html" class="text-gray-400 hover:text-[#00d4ff] transition-colors">AI Chat Coach</a>
+            </li>
+            <li>
+              <a href="timeline.html" class="text-gray-400 hover:text-[#00d4ff] transition-colors">Evolution
+                Timeline</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="space-y-4">
+          <h4 class="font-display font-bold text-sm tracking-wider uppercase text-white">Connect</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li>Email: <a href="mailto:support@futureme.ai"
+                class="text-gray-400 hover:text-[#a855f7] transition-colors">support@futureme.ai</a></li>
+            <li>Status: <span class="text-emerald-400 font-medium flex items-center gap-1.5 mt-1"><span
+                  class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span> All Systems
+                Operational</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div
+        class="border-t border-white/5 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 FutureMe AI. All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ░░ SCRIPTS ░░ -->
+  <script>
+    // ── Navbar scroll-shrink ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ── Mobile drawer ──
+    const hamBtn = document.getElementById('ham-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const drawerClose = document.getElementById('drawer-close');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      hamBtn.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      hamBtn.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    hamBtn.addEventListener('click', () => {
+      drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+    drawerClose.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Close drawer on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // ── Evolution Timeline Generation ──
+    const generateBtn = document.getElementById('generate-btn');
+    const ageInput = document.getElementById('current-age');
+    const horizonSelect = document.getElementById('future-years');
+    const focusInput = document.getElementById('evolution-focus');
+    const timelineContainer = document.getElementById('timeline-container');
+
+    const colors = [
+      {
+        name: 'blue',
+        dotGradient: 'from-[#00d4ff] to-[#7c3aed]',
+        dotShadow: 'shadow-[0_0_12px_rgba(0,212,255,0.8)]',
+        cardBorder: 'border-[#00d4ff]/20 hover:border-[#00d4ff]/40',
+        cardShadow: 'shadow-[0_0_30px_rgba(0,212,255,0.04)] hover:shadow-[0_0_30px_rgba(0,212,255,0.12)]',
+        badgeClass: 'bg-[#00d4ff]/10 text-[#00d4ff]'
+      },
+      {
+        name: 'purple',
+        dotGradient: 'from-[#a855f7] to-[#7c3aed]',
+        dotShadow: 'shadow-[0_0_12px_rgba(168,85,247,0.8)]',
+        cardBorder: 'border-[#a855f7]/20 hover:border-[#a855f7]/40',
+        cardShadow: 'shadow-[0_0_30px_rgba(168,85,247,0.04)] hover:shadow-[0_0_30px_rgba(168,85,247,0.12)]',
+        badgeClass: 'bg-[#a855f7]/10 text-[#a855f7]'
+      },
+      {
+        name: 'green',
+        dotGradient: 'from-[#10b981] to-[#00d4ff]',
+        dotShadow: 'shadow-[0_0_12px_rgba(16,185,129,0.8)]',
+        cardBorder: 'border-emerald-500/20 hover:border-emerald-500/40',
+        cardShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.04)] hover:shadow-[0_0_30px_rgba(16,185,129,0.12)]',
+        badgeClass: 'bg-emerald-500/10 text-emerald-400'
+      },
+      {
+        name: 'rose',
+        dotGradient: 'from-[#f43f5e] to-[#a855f7]',
+        dotShadow: 'shadow-[0_0_12px_rgba(244,63,94,0.8)]',
+        cardBorder: 'border-rose-500/20 hover:border-rose-500/40',
+        cardShadow: 'shadow-[0_0_30px_rgba(244,63,94,0.04)] hover:shadow-[0_0_30px_rgba(244,63,94,0.12)]',
+        badgeClass: 'bg-rose-500/10 text-rose-400'
+      }
+    ];
+
+    function escapeHtml(text) {
+      if (typeof text !== 'string') return text;
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderTimeline(milestones) {
+      timelineContainer.innerHTML = '';
+
+      if (!milestones || milestones.length === 0) {
+        timelineContainer.innerHTML = `
+          <div class="w-full text-center py-12 glass rounded-3xl border border-white/10 p-8">
+            <span class="text-3xl">🧐</span>
+            <p class="text-gray-400 text-sm mt-2">No milestones generated for this selection.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const currentYear = new Date().getFullYear();
+
+      milestones.forEach((milestone, index) => {
+        const colorConfig = colors[index % colors.length];
+        const isLeftAligned = index % 2 === 0;
+        const calendarYear = currentYear + milestone.year;
+
+        const milestoneEl = document.createElement('div');
+        milestoneEl.className = 'relative z-10 flex flex-col md:flex-row items-center justify-between w-full opacity-0 translate-y-8';
+        milestoneEl.style.animation = 'fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+        milestoneEl.style.animationDelay = `${index * 0.18}s`;
+
+        const alignmentHtml = isLeftAligned ? `
+          <!-- Left block -->
+          <div class="w-full md:w-1/2 md:pr-12 text-left">
+            <div class="glass rounded-3xl p-6 border ${colorConfig.cardBorder} transition-all duration-300 ${colorConfig.cardShadow} hover:-translate-y-1 text-left">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${colorConfig.badgeClass} mb-3">${calendarYear} · Age ${milestone.age}</span>
+              <h3 class="text-white font-display font-bold text-xl mb-2">${escapeHtml(milestone.title)}</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">${escapeHtml(milestone.summary)}</p>
+              
+              <!-- Category breakdown -->
+              <div class="border-t border-white/5 pt-4 mt-4 space-y-3">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-[#00d4ff]">Roadmap Details</h4>
+                <div class="grid grid-cols-1 gap-2.5 text-xs text-gray-300 text-left">
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">💼</span>
+                    <div><span class="font-semibold text-white">Career:</span> ${escapeHtml(milestone.categories.career)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">⚡</span>
+                    <div><span class="font-semibold text-white">Skills:</span> ${escapeHtml(milestone.categories.skills)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">🏥</span>
+                    <div><span class="font-semibold text-white">Health:</span> ${escapeHtml(milestone.categories.health)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">💵</span>
+                    <div><span class="font-semibold text-white">Finance:</span> ${escapeHtml(milestone.categories.finance)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">👥</span>
+                    <div><span class="font-semibold text-white">Relationships:</span> ${escapeHtml(milestone.categories.relationships)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Right block -->
+          <div class="hidden md:block md:w-1/2"></div>
+        ` : `
+          <!-- Left block -->
+          <div class="hidden md:block md:w-1/2"></div>
+          <!-- Right block -->
+          <div class="w-full md:w-1/2 md:pl-12 text-left">
+            <div class="glass rounded-3xl p-6 border ${colorConfig.cardBorder} transition-all duration-300 ${colorConfig.cardShadow} hover:-translate-y-1 text-left">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${colorConfig.badgeClass} mb-3">${calendarYear} · Age ${milestone.age}</span>
+              <h3 class="text-white font-display font-bold text-xl mb-2">${escapeHtml(milestone.title)}</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4">${escapeHtml(milestone.summary)}</p>
+              
+              <!-- Category breakdown -->
+              <div class="border-t border-white/5 pt-4 mt-4 space-y-3">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-[#a855f7]">Roadmap Details</h4>
+                <div class="grid grid-cols-1 gap-2.5 text-xs text-gray-300 text-left">
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">💼</span>
+                    <div><span class="font-semibold text-white">Career:</span> ${escapeHtml(milestone.categories.career)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">⚡</span>
+                    <div><span class="font-semibold text-white">Skills:</span> ${escapeHtml(milestone.categories.skills)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">🏥</span>
+                    <div><span class="font-semibold text-white">Health:</span> ${escapeHtml(milestone.categories.health)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">💵</span>
+                    <div><span class="font-semibold text-white">Finance:</span> ${escapeHtml(milestone.categories.finance)}</div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="text-sm">👥</span>
+                    <div><span class="font-semibold text-white">Relationships:</span> ${escapeHtml(milestone.categories.relationships)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        milestoneEl.innerHTML = `
+          <!-- Central Dot -->
+          <div class="absolute left-[-24px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-r ${colorConfig.dotGradient} border-4 border-[#020409] ${colorConfig.dotShadow} z-20"></div>
+          ${alignmentHtml}
+        `;
+
+        timelineContainer.appendChild(milestoneEl);
+      });
+    }
+
+    generateBtn.addEventListener('click', async () => {
+      const age = parseInt(ageInput.value);
+      if (isNaN(age) || age < 1 || age > 120) {
+        alert("Please enter a valid age between 1 and 120.");
+        return;
+      }
+
+      const horizon = parseInt(horizonSelect.value);
+      const focus = focusInput.value.trim() || "General Growth";
+
+      // Save input value to localStorage for convenient repeat visits
+      localStorage.setItem('futureme_age', age);
+      localStorage.setItem('futureme_focus', focusInput.value.trim());
+      localStorage.setItem('futureme_horizon', horizon);
+
+      // Show loading indicator
+      timelineContainer.innerHTML = `
+        <div class="w-full py-16 flex flex-col items-center justify-center space-y-6">
+          <div class="relative w-16 h-16">
+            <div class="absolute inset-0 rounded-full border-4 border-[#00d4ff]/10 border-t-[#00d4ff] animate-spin"></div>
+            <div class="absolute inset-2 rounded-full border-4 border-[#7c3aed]/20 border-t-[#7c3aed] animate-spin" style="animation-duration: 1.5s; animation-direction: reverse;"></div>
+          </div>
+          <p class="text-sm font-semibold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#00d4ff] to-[#a855f7] animate-pulse text-center">
+            Accessing Neural Chrono-Engine...
+          </p>
+        </div>
+      `;
+
+      try {
+        const response = await fetch('http://127.0.0.1:8000/timeline', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            age: age,
+            horizon: horizon,
+            focus: focus
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to generate timeline: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        renderTimeline(data.milestones);
+      } catch (error) {
+        console.error(error);
+        timelineContainer.innerHTML = `
+          <div class="w-full text-center py-12 glass rounded-3xl border border-red-500/20 p-8 max-w-lg mx-auto">
+            <span class="text-3xl">⚠️</span>
+            <h3 class="text-white font-bold mt-2">Temporal Sync Failure</h3>
+            <p class="text-gray-400 text-sm mt-1">Unable to connect to the timeline engine. Please make sure the backend server is running.</p>
+            <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-red-500/20 hover:bg-red-500/40 text-red-300 rounded-lg text-xs font-semibold transition-all">
+              Retry Connection
+            </button>
+          </div>
+        `;
+      }
+    });
+
+    // Populate inputs from localStorage or set defaults
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedAge = localStorage.getItem('futureme_age');
+      const savedFocus = localStorage.getItem('futureme_focus');
+      const savedHorizon = localStorage.getItem('futureme_horizon');
+
+      if (savedAge) ageInput.value = savedAge;
+      if (savedFocus) focusInput.value = savedFocus;
+      if (savedHorizon) horizonSelect.value = savedHorizon;
+    });
+  </script>
+
+</body>
+
+</html>
